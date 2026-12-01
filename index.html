@@ -165,13 +165,13 @@ spray:{n:'분무기',e:'💦',o:1,d:'판화지가 합장지라면 전체적으�
 ink:{n:'잉크',e:'🎨',d:'스피드볼 메이커의 수성블럭 잉크를 추천해요. 통과 튜브 형태 중 튜브가 더 편리해요.'},
 roller:{n:'판화용 롤러',e:'🖌️',d:'A4 정도의 크기인 목판은 20cm, 10cm 롤러를 추천해요. 세밀한 부분이 있다면 5cm 롤러도 필요해요.'},
 baren:{n:'나무 바렌',e:'🔘',d:'판 위에 얹은 종이 뒷면을 문질러 잉크가 종이에 균일하게 스며들도록 해요.'},
-pencil:{n:'연필',e:'✏️',x:1,d:'원본에는 없는 추가 팁이에요. 스케치할 때, 그리고 사인을 연필로 하면 번지지 않아요.'},
+pencil:{n:'연필',e:'✏️',x:1,d:'판화지에 사인을 할 때 사용해요.'},
 idea:{n:'아이디어 스케치',e:'💡',d:'만들고 싶은 작품의 밑그림이에요.'},
 carved:{n:'조각된 목판',e:'🟫',d:'조각을 마친 목판이에요. 이 판에 잉크를 발라 찍어요.'},
 sboard:{n:'스케치된 목판',e:'🟫',d:'스케치할 때 그림을 옮겨 그린 목판이에요. 이 선을 따라 조각해요.'},
 knife:{n:'목판용 조각도',e:'🔪',d:''},
 tray:{n:'트레이',e:'🍽️',d:'판화지를 물에 담가놓는 용도에요.'},
-artwork:{n:'판화 작품',e:'🖼️',d:'찍어 낸 판화 작품이에요. 잘 말린 뒤 연필로 사인을 넣어요.'}};
+artwork:{n:'프린트된 판화지',e:'🖼️',d:'잘 말린 뒤 연필로 사인을 적어요.'}};
 const S=[
 {t:'스케치',i:['tracing','carbon','board','pencil'],s:[['아이디어 스케치를 {tracing}에 그려요.',0,'g14'],['{board} 위에 {carbon}를 깔고 {tracing}를 뒤집어서 따라 그려요.',0,'carve']]},
 {t:'조각',i:['newspaper','pad','board','gloves','flat','vtool','gouge','round'],s:[['편리한 청소를 위해 {newspaper}를 깐 후, {pad}을 그 위에 올려요.'],['그 위에 목판화를 올린 다음, {gloves}을 끼고 {flat}로 전체적으로 얇게 깎아요.',0,'h16'],['이후 {vtool}로 세부적으로 섬세하게 깎아요.',['w','조각도로 파낸 부분은 찍히지 않고, 파내지 않은 부분이 프린트돼요. 또한 항상 손을 조심하며 조각하세요.'],'e25']]},
@@ -255,7 +255,7 @@ L.forEach(([g])=>{const e=$('L'+g),v=st[g];
 if(v){if(e.classList.contains('off')){e.style.transition='none';e.style.transform=`translateY(${ey(g)+40}px)`;void e.getBoundingClientRect();e.style.transition=''}e.style.transitionDelay=(rank[g]*GAP)+'ms'}else e.style.transitionDelay='0ms';
 e.style.transform=`translateY(${v?ey(g):130}px)`;e.setAttribute('class','lay st-'+(v&&v[1]||'none')+(v?'':' off'))});
 clearTimeout(window._fx);window._fx=setTimeout(()=>L.forEach(([g])=>{$('L'+g).style.transitionDelay=''}),Object.keys(rank).length*GAP+2000)}
-const det=k=>()=>{const t=I[k];const wk=k=='knife'?'<div class="seg" id="kseg"></div><div class="kp" id="kp"></div>':k=='board'?'<div class="seg"><button data-w="e">눈목판</button><button data-w="g">널목판</button></div><div class="swatch" id="sw"></div><p id="wt"></p>':'';return `<h4>${GN(k)}</h4>${k=='board'?`<p>${t.d}</p>`+wk:`${t.d?`<p>${t.d}</p>`:''}${wk}`}${t.o?'<p class="sub">선택 준비물</p>':t.x?'<p class="sub">추가 팁</p>':''}`};
+const det=k=>()=>{const t=I[k];const wk=k=='knife'?'<div class="seg" id="kseg"></div><div class="kp" id="kp"></div>':k=='board'?'<div class="seg"><button data-w="e">눈목판</button><button data-w="g">널목판</button></div><div class="swatch" id="sw"></div><p id="wt"></p>':'';return `<h4>${GN(k)}</h4>${k=='board'?`<p>${t.d}</p>`+wk:`${t.d?`<p>${t.d}</p>`:''}${wk}`}${t.o?'<p class="sub">선택 준비물</p>':''}`};
 const lst=()=>`<h4>🧰 ${cur+1}단계 준비물</h4>`+S[cur].i.map(k=>`<div class="row" data-i="${k}"><button class="op">${ico(k)} ${GN(k)}</button></div>`).join('');
 let sTrig=null;function show(fn){if(!$('sheet').classList.contains('open'))sTrig=document.activeElement;sf=fn;$('sb').innerHTML=fn();if($('sw'))wood(cw);if($('kseg'))knife(ck);$('sheet').classList.add('open');$('scrim').classList.add('on');$('sheet').focus({preventScroll:true})}
 function closeSheet(){const o=$('sheet').classList.contains('open');$('sheet').classList.remove('open');$('scrim').classList.remove('on');sf=null;unhl();if(o&&sTrig&&document.contains(sTrig)&&sTrig!==document.body){try{sTrig.focus({preventScroll:true})}catch(e){}}sTrig=null}
