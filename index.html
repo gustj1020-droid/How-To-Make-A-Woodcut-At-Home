@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><script>(function(){var R=document.documentElement,mh=1e9,lw=0;function u(){if(innerWidth>860){R.style.removeProperty("--sv");lw=0;mh=1e9;return}if(innerWidth!==lw){lw=innerWidth;mh=1e9}mh=Math.min(mh,innerHeight);R.style.setProperty("--sv",(mh/100)+"px")}u();addEventListener("resize",u);addEventListener("load",u)})()</script>
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><script>(function(){var R=document.documentElement,mh=1e9,lw=0,fz=0;function u(){if(innerWidth>860){R.style.removeProperty("--sv");lw=0;mh=1e9;fz=0;return}if(innerWidth!==lw){lw=innerWidth;mh=1e9;fz=0}if(!fz)mh=Math.min(mh,innerHeight);R.style.setProperty("--sv",(mh/100)+"px")}u();addEventListener("resize",u);addEventListener("load",u);addEventListener("scroll",function(){if(innerWidth<=860&&scrollY>2)fz=1},{passive:true})})()</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>집에서 단색목판화 만들기</title>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&display=swap" rel="stylesheet">
@@ -11,7 +11,7 @@
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1e1c1a;--ink:#efe9df;--sub:#b3ab9f;--wd:#e3b685;--card:#2a2724;--line:#413c36;--ok:#5fae72}}
 :root[data-theme="dark"]{--bg:#1e1c1a;--ink:#efe9df;--sub:#b3ab9f;--wd:#e3b685;--card:#2a2724;--line:#413c36;--ok:#5fae72}
 *{box-sizing:border-box}
-::selection{background:color-mix(in srgb,var(--wood) 55%,transparent);color:var(--ink)}h1,h2,h3,h4{text-wrap:balance}p,.sub,.subs li>div{text-wrap:pretty}output{font-variant-numeric:tabular-nums}html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px)}
+::selection{background:color-mix(in srgb,var(--wood) 55%,transparent);color:var(--ink)}h1,h2,h3,h4{text-wrap:balance}p,.sub,.subs li>div{text-wrap:pretty}output{font-variant-numeric:tabular-nums}html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px)}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.7 "Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;word-break:keep-all}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
 h1,h2,h3{font-family:"Black Han Sans","Pretendard",sans-serif;font-weight:400;line-height:1.2;margin:0}
